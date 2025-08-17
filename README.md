@@ -73,7 +73,7 @@ Vlogstr is a mobile-first video sharing application that leverages the Nostr pro
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/vlogstr-android.git
+git clone https://github.com/patrickulrich/vlogstr-android.git
 cd vlogstr-android
 
 # Install dependencies
