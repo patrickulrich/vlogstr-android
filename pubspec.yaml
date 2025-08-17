@@ -1,6 +1,6 @@
-name: purplestack
-description: Agentic development stack for building Nostr-enabled Flutter applications
-version: 0.2.0
+name: vlogstr
+description: Decentralized video sharing app powered by Nostr
+version: 0.1.0
 
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
@@ -46,6 +46,12 @@ dependencies:
   video_player: ^2.9.2
   just_audio: ^0.9.42
   args: ^2.7.0
+  image_picker: ^1.2.0
+  camera: ^0.11.0+2
+  video_compress: ^3.1.3
+  permission_handler: ^11.3.1
+  crypto: ^3.0.6
+  mime: ^2.0.0
 
 dependency_overrides:
   models:
@@ -90,9 +96,8 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/images/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -119,3 +124,28 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Icons configuration
+icons_launcher:
+  image_path: "assets/images/app_icon.png"
+  platforms:
+    android:
+      enable: true
+      image_path: "assets/images/app_icon.png"
+      adaptive_icon_background: "#FFFFFF"
+      adaptive_icon_foreground: "assets/images/app_icon_432.png"
+      notification_icon: "assets/images/app_icon_192.png"
+    ios:
+      enable: true
+      image_path: "assets/images/app_icon.png"
+    macos:
+      enable: true
+      image_path: "assets/images/app_icon.png"
+    windows:
+      enable: true
+      image_path: "assets/images/app_icon.png"
+    linux:
+      enable: true
+      image_path: "assets/images/app_icon.png"
+    web:
+      enable: false

@@ -6,8 +6,8 @@ import 'package:models/models.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:purplebase/purplebase.dart';
-import 'package:purplestack/router.dart';
-import 'package:purplestack/theme.dart';
+import 'package:vlogstr/router.dart';
+import 'package:vlogstr/theme.dart';
 
 void main() {
   runZonedGuarded(() {
@@ -18,7 +18,7 @@ void main() {
             (ref) => PurplebaseStorageNotifier(ref),
           ),
         ],
-        child: const PurplestackApp(),
+        child: const VlogstrApp(),
       ),
     );
   }, errorHandler);
@@ -30,12 +30,12 @@ void main() {
   };
 }
 
-class PurplestackApp extends ConsumerWidget {
-  const PurplestackApp({super.key});
+class VlogstrApp extends ConsumerWidget {
+  const VlogstrApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final title = 'Purplestack';
+    final title = 'Vlogstr';
     final theme = ref.watch(themeProvider);
 
     return switch (ref.watch(appInitializationProvider)) {
@@ -82,8 +82,8 @@ class PurplestackApp extends ConsumerWidget {
   }
 }
 
-class PurplestackHome extends StatelessWidget {
-  const PurplestackHome({super.key});
+class VlogstrHome extends StatelessWidget {
+  const VlogstrHome({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +100,7 @@ class PurplestackHome extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Purplestack',
+                'Vlogstr',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               const SizedBox(height: 8),
@@ -128,11 +128,19 @@ final appInitializationProvider = FutureProvider<void>((ref) async {
   await ref.read(
     initializationProvider(
       StorageConfiguration(
-        databasePath: path.join(dir.path, 'purplestack.db'),
+        databasePath: path.join(dir.path, 'vlogstr.db'),
         relayGroups: {
           'default': {
             'wss://relay.damus.io',
             'wss://relay.primal.net',
+            'wss://nos.lol',
+            'wss://relay.nostr.band',
+            'wss://nostr.wine',
+          },
+          'media': {
+            'wss://relay.nostrmedia.com',
+            'wss://media.nostr.band',
+            'wss://relay.damus.io',
             'wss://nos.lol',
           },
         },
